@@ -1,0 +1,138 @@
+/* v45 메인 화면 — 하늘에서 위로 오르는 첫 장면 */
+#index.hero{margin-top:calc(-1*var(--header));height:100svh;min-height:640px;max-height:none;background:transparent!important;position:relative;overflow:hidden}
+#index .hero-city,#index .hero-art,#index .hero-copy,#index .hero-ttl,#index .hero-note,#index .hero-background,#index .hero-say,#index .hero-foot{display:none!important}
+#index::before,#index::after{display:none!important}
+
+.hv{position:absolute;inset:0;overflow:hidden;pointer-events:none;
+  -webkit-mask:linear-gradient(180deg,#000 86%,transparent 100%);mask:linear-gradient(180deg,#000 86%,transparent 100%)}
+.hv>*{position:absolute}
+.hv-l{will-change:transform}
+@keyframes hv-in{to{opacity:1}}
+
+/* 하늘: 오프닝 마지막 장면과 같은 색 */
+.hv-sky{inset:0;background:linear-gradient(180deg,#2f50a6 0%,#3d68b9 22%,#5288cc 44%,#79aedd 62%,#a9d3ec 78%,#d7edf7 92%,#eef7fb 100%)}
+/* 위로 오를수록 짙어지는 하늘 위쪽 */
+.hv-deep{inset:0;opacity:0;background:linear-gradient(180deg,#0a1438 0%,#16296a 28%,#2a4da0 52%,transparent 80%)}
+
+/* 높은 하늘의 새털구름 */
+.hv-atmo{inset:-3% -5%;opacity:0}
+.hv-atmo img{width:100%;height:100%;object-fit:cover;display:block;animation:hv-cirrus 90s ease-in-out infinite alternate}
+.hv-go .hv-atmo{animation:hv-in 2.4s ease .2s forwards}
+@keyframes hv-cirrus{from{translate:-1.5% 0}to{translate:1.5% 0}}
+
+/* 낮달: 하늘 너머가 있다는 작은 신호 */
+.hv-moon{right:15vw;top:15vh;width:clamp(26px,3.1vw,48px);aspect-ratio:1;opacity:0}
+.hv-moon i{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 38% 36%,#ffffffd9 0 30%,#ffffff8c 62%,#ffffff40 100%);
+  -webkit-mask:radial-gradient(circle at 74% 30%,transparent 0 47%,#000 52%);mask:radial-gradient(circle at 74% 30%,transparent 0 47%,#000 52%)}
+.hv-moon::after{content:"";position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(closest-side,#ffffff2e,transparent)}
+.hv-go .hv-moon{animation:hv-in 3s ease calc(var(--hd) + .6s) forwards}
+
+/* 구름 층 */
+.hv-far,.hv-mid,.hv-near{inset:0}
+.hv .p{position:absolute;opacity:0;translate:calc(var(--sx)*-5vw) 2vh}
+.hv .p img{width:100%;display:block;animation:hv-drift var(--dur) ease-in-out infinite alternate}
+.hv-far .p img{filter:blur(.6px)}
+.hv-near .p img{filter:blur(3px)}
+.hv-go .hv-far .p{animation:hv-puff 2.6s cubic-bezier(.2,.8,.2,1) var(--d) forwards;--to:.7}
+.hv-go .hv-mid .p{animation:hv-puff 2.4s cubic-bezier(.2,.8,.2,1) var(--d) forwards;--to:.95}
+.hv-go .hv-near .p{animation:hv-puff 2.8s cubic-bezier(.16,.84,.24,1) var(--d) forwards;--to:.92}
+@keyframes hv-puff{to{opacity:var(--to);translate:0 0}}
+@keyframes hv-drift{from{translate:-2.5vw 0}to{translate:2.5vw 0}}
+
+/* 아래 구름 띠 */
+.hv-bank{left:-8%;right:-8%;bottom:-19%}
+.hv-bank{animation:hv-sway 50s ease-in-out infinite alternate}
+.hv-bank img{width:100%;display:block;opacity:0;translate:0 16%}
+.hv-go .hv-bank img{animation:hv-rise 2.6s cubic-bezier(.16,.84,.24,1) .3s forwards}
+@keyframes hv-rise{to{opacity:1;translate:0 0}}
+@keyframes hv-sway{from{translate:-1.5% 0}to{translate:1.5% 0}}
+
+/* 글 */
+.hv-copy{position:absolute;z-index:3;left:5.4vw;right:5.4vw;top:clamp(120px,23vh,240px);color:#fff;pointer-events:none;will-change:transform,opacity}
+.hv-copy a,.hv-copy [data-t]{pointer-events:auto}
+.hv-kicker{margin:0 0 clamp(18px,2.2vw,30px);font-size:12px;font-weight:600;letter-spacing:.32em;opacity:0;display:flex;align-items:center;gap:14px}
+.hv-kicker::before{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
+#index .hv-title{margin:0;font-size:clamp(46px,7.6vw,140px);line-height:1.1;font-weight:680;letter-spacing:-.045em;word-break:keep-all}
+.hv-title .ln{display:block;overflow:hidden;padding:.02em .08em .14em 0;margin-bottom:-.04em}
+.hv-title .ln>span{display:inline-block;translate:0 108%}
+.hv-sub{margin:clamp(20px,2.4vw,34px) 0 0;max-width:27em;font-size:clamp(14px,1.15vw,18px);line-height:1.7;font-weight:400;opacity:0;text-shadow:0 1px 18px rgba(16,36,96,.25);word-break:keep-all}
+.hv-links{display:flex;gap:28px;margin-top:clamp(22px,2.6vw,36px);opacity:0}
+.hv-links a{color:#fff;font-size:14px;font-weight:500;letter-spacing:.02em;padding:6px 0;border-bottom:1px solid #ffffff80;transition:border-color .3s ease,opacity .3s ease}
+.hv-links a:hover{border-color:#fff}
+.hv-go .hv-kicker{animation:hv-up 1.2s ease var(--hd) forwards}
+.hv-go .hv-title .ln>span{animation:hv-line 1.5s cubic-bezier(.2,.8,.1,1) calc(var(--hd) + .1s) forwards}
+.hv-go .hv-title .ln+.ln>span{animation-delay:calc(var(--hd) + .24s)}
+.hv-go .hv-sub{animation:hv-up 1.2s ease calc(var(--hd) + .7s) forwards}
+.hv-go .hv-links{animation:hv-up 1.2s ease calc(var(--hd) + .9s) forwards}
+@keyframes hv-line{to{translate:0 0}}
+@keyframes hv-up{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+
+/* 아래로 내리라는 표시 */
+.hv-cue{left:50%;bottom:28px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:10px;color:#23407a;font-size:12px;letter-spacing:.14em;opacity:0;transition:opacity .5s ease}
+.hv-cue i{width:1px;height:38px;background:linear-gradient(#23407a00,#23407a);transform-origin:top;animation:hv-cue 2.4s ease-in-out infinite}
+.hv-go .hv-cue{animation:hv-in 1s ease calc(var(--hd) + 1.4s) forwards}
+.hv-cue.off{opacity:0!important}
+@keyframes hv-cue{0%{scale:1 0;opacity:1}50%{scale:1 1;opacity:1}100%{scale:1 1;opacity:0}}
+
+/* 위 메뉴: 하늘 위에서는 투명, 흰 글씨 */
+body.ha-top .site-header{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+body.ha-top .site-header::after{background:#fff!important;opacity:.28!important}
+body.ha-top .site-header .brand,body.ha-top .site-header .brand-note,body.ha-top .site-header nav a{color:#fff!important}
+body.ha-top .site-header .brand-note{opacity:.75}
+body.ha-top .site-header nav a::after,body.ha-top .site-header nav .nav-indicator,body.ha-top .site-header nav i{background:#fff!important}
+.site-header,.site-header *{transition:background .5s ease,color .5s ease,opacity .5s ease}
+
+@media(max-width:900px){
+  .hv-copy{left:20px;right:20px;top:clamp(110px,20vh,170px)}
+  #index .hv-title{font-size:clamp(42px,12.5vw,64px)}
+  .hv-bank{left:-90%;right:-90%;bottom:-6%}
+  .hv-mid .p{scale:1.9;transform-origin:left top}
+  .hv-far .p{scale:1.6;transform-origin:left top}
+  .hv-near .p{scale:1.7;transform-origin:left top}
+  .hv-moon{right:12vw;top:13vh}
+  .hv-links{gap:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hv *,.hv,.hv-copy *{animation:none!important}
+  .hv-atmo,.hv-moon,.hv .p,.hv-bank img,.hv-kicker,.hv-sub,.hv-links,.hv-cue{opacity:1!important;translate:none!important}
+  .hv-title .ln>span{translate:none!important}
+}
+
+/* 오프닝 준비 중 바탕색을 새 오프닝과 맞춤 */
+html.iv-on:not(.iv-ready) body::before{background:#f2f6f9!important}
+.iv-clock{letter-spacing:.18em!important}
+
+/* ===== v47: 코드로 그리는 구름 ===== */
+.hv-cl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.hv-atmo,.hv-far,.hv-mid,.hv-near{display:none!important}
+.iv-gl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+
+/* ===== v51: 처음의 하늘과 구름 + 작은 소개 글 (v50의 대표 이미지 규칙은 쓰지 않음) ===== */
+.hv-bank-img{position:absolute;left:-8%;right:-8%;bottom:-19%;width:116%}
+.hv-dial,.dl,.cl,.cl-grain,.hv-cue{display:none!important}
+.hv{-webkit-mask:linear-gradient(180deg,#000 88%,transparent 100%);mask:linear-gradient(180deg,#000 88%,transparent 100%)}
+.kv{position:absolute;inset:-3%;will-change:transform;transform:scale(1.04)}
+.kv picture,.kv img{display:block;width:100%;height:100%}
+.kv img{object-fit:cover;object-position:50% 55%;opacity:0;scale:1.06;transition:opacity 1.4s ease,scale 3.2s cubic-bezier(.2,.7,.1,1)}
+.kv.in img{opacity:1;scale:1}
+
+/* 글: 왼쪽 가운데 하늘 위에 작게 */
+.hv-copy{top:50%!important;bottom:auto;translate:0 -10%;left:5.4vw;right:auto;max-width:min(360px,34vw);z-index:20;color:#fff;background:none;padding:0;rotate:0deg;box-shadow:none}
+.hv-copy::before{display:none!important}
+.hv-copy .hv-kicker{margin:0 0 14px;font-size:11px;letter-spacing:.26em;color:#fff;text-shadow:0 1px 12px rgba(16,36,96,.35)}
+.hv-copy .hv-kicker::before{background:#fff}
+.hv-intro{margin:0;font-size:clamp(15px,1.15vw,18px);line-height:1.65;font-weight:500;letter-spacing:-.01em;opacity:0;word-break:keep-all;text-shadow:0 1px 16px rgba(16,36,96,.35)}
+.hv-practice{margin:10px 0 0;font-size:11.5px;letter-spacing:.08em;color:#ffffffd9;opacity:0;text-shadow:0 1px 12px rgba(16,36,96,.35)!important}
+.hv-index{display:none}
+.hv-go .hv-intro{animation:hv-up 1.2s ease calc(var(--hd) + .3s) forwards}
+.hv-go .hv-practice{animation:hv-up 1.2s ease calc(var(--hd) + .5s) forwards}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media(max-width:900px){
+  .kv img{object-position:50% 50%}
+  .hv-copy{top:auto!important;bottom:clamp(120px,22vh,200px);translate:none;left:20px;right:20px;max-width:none;color:#1b2a48}
+  .hv-copy .hv-kicker,.hv-intro,.hv-practice{color:#1b2a48;text-shadow:0 0 14px rgba(255,255,255,.7)!important}
+  .hv-copy .hv-kicker::before{background:#1b2a48}
+}
+@media(prefers-reduced-motion:reduce){.kv img{opacity:1!important;scale:1!important;transition:none!important}.hv-intro,.hv-practice{opacity:1!important}}

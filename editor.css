@@ -1,0 +1,12 @@
+/* 글 편집 모드에서만 보이는 표시 */
+html.editing [data-t]{outline:1.5px dashed #3b6fd8a0;outline-offset:3px;border-radius:2px;cursor:text;transition:outline-color .2s,background .2s}
+html.editing [data-t]:hover{outline-color:#3b6fd8;background:#ffffff40}
+html.editing [data-t]:focus{outline:2px solid #3b6fd8;background:#ffffffcc;color:#14203a!important;text-shadow:none!important}
+html.editing .ab-book,html.editing .fs-img{pointer-events:none}
+.ed-bar{position:fixed;left:50%;bottom:16px;translate:-50% 0;z-index:9999;display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:calc(100vw - 32px);padding:10px 12px 10px 18px;border-radius:14px;background:#14203aee;color:#fff;font:500 13px/1.4 var(--sans,system-ui);box-shadow:0 18px 40px -16px #0008;backdrop-filter:blur(8px)}
+.ed-bar b{font-weight:700;letter-spacing:.02em}
+.ed-help{opacity:.75;font-size:12px}
+.ed-count{font-size:12px;padding:3px 9px;border-radius:99px;background:#ffffff1f}
+.ed-bar button{font:600 12.5px var(--sans,system-ui);color:#14203a;background:#fff;border-radius:99px;padding:8px 14px}
+.ed-bar .ed-reset,.ed-bar .ed-exit{background:transparent;color:#fff;border:1px solid #ffffff55}
+.ed-arc{position:absolute;left:24px;top:calc(var(--header) + 18px);z-index:5;font:600 12px var(--sans,system-ui);color:#14203a;background:#ffffffd9;border-radius:99px;padding:7px 12px}

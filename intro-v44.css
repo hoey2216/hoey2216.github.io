@@ -1,0 +1,12 @@
+/* v43 오프닝 */
+html.iv-on{overflow:hidden}
+html.iv-on:not(.iv-ready) body::before{content:"";position:fixed;inset:0;background:#f2f8fc;z-index:9990}
+.iv{position:fixed;inset:0;z-index:10000;overflow:hidden;font-family:var(--sans);cursor:default;-webkit-user-select:none;user-select:none}
+.iv-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.iv-ui{position:absolute;inset:0;pointer-events:none;color:#2f50a6;transition:color .12s steps(1),opacity .3s ease}
+.iv-ui.w{color:#fff}
+.iv-name{position:absolute;left:3.75%;top:calc(var(--header)/2 - 9px);font-size:calc(22 * var(--u));font-weight:600;letter-spacing:-.01em;opacity:.95}
+.iv-clock{position:absolute;left:3.75%;bottom:28px;font:500 13px/1 var(--sans);letter-spacing:.3em;font-variant-numeric:tabular-nums;opacity:.85}
+.iv-skip{position:absolute;right:3.75%;bottom:22px;font-size:13px;letter-spacing:.06em;color:inherit;opacity:.7;pointer-events:auto;padding:6px 0}
+.iv-skip:hover{opacity:1}
+@media(max-width:900px){.iv-name{left:20px;font-size:16px}.iv-clock{left:20px}.iv-skip{right:20px}}

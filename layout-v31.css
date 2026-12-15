@@ -1,0 +1,41 @@
+/* v31 레이아웃 정리 — 메인(v30)은 그대로, 아래 구간을 짧고 크게.
+   목표: 작가 소개 1화면, 대표 작업 약 1.3화면, 아트북 1화면, 밤하늘+연락처 1.5화면. 아트북까지 집중이 이어지게. */
+
+/* 구간 제목: 번호+이름을 한 줄의 분명한 제목으로, 같은 말을 두 번 쓰지 않음 */
+#about .section-label,#works .section-label,#artbooks .section-label,#contact .section-label{font-size:clamp(15px,1.25vw,19px)!important;font-weight:600!important;color:var(--ink)!important;letter-spacing:.02em!important;display:flex;align-items:center;gap:14px}
+#about .section-label::after,#works .section-label::after,#artbooks .section-label::after,#contact .section-label::after{content:"";flex:0 0 56px;height:1px;background:currentColor;opacity:.35}
+#works-title,#artbooks-title,#contact-title{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.works-heading,.collection-intro{display:none!important}
+
+/* ---------- 작가 소개: 한 화면 ---------- */
+#about .about-inner{min-height:auto!important;padding-top:clamp(64px,7vw,104px)!important;padding-bottom:clamp(56px,6vw,90px)!important;display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;column-gap:5vw!important;row-gap:0!important;align-items:start}
+#about .section-label{grid-column:1/-1!important;grid-row:1!important;margin-bottom:clamp(28px,3vw,44px)!important}
+#about h2{grid-column:1!important;grid-row:2!important;font-size:clamp(34px,3.6vw,54px)!important;line-height:1.25!important;letter-spacing:-.03em!important}
+#about .about-copy{grid-column:1!important;grid-row:3!important;padding-top:22px!important}
+#about .about-copy h3{font-size:clamp(16px,1.35vw,20px)!important;font-weight:500!important;color:var(--muted)!important}
+#about .about-copy .practice{margin-top:10px!important;font-size:13px!important;letter-spacing:.06em}
+#about .about-inner .process{display:grid!important;grid-column:1!important;grid-row:4!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important;margin-top:clamp(28px,3vw,44px)!important;padding-top:18px!important;font-size:12.5px!important;line-height:1.55}
+#about .process b{display:block;font-size:13.5px;color:var(--ink);font-weight:600;margin-bottom:4px}#about .process b i{font-style:normal;font-size:11px;color:var(--muted);margin-right:6px}
+#about .about-art,#about .about-wave{display:none!important}
+.about-hand{grid-column:2;grid-row:2/5;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-self:stretch}
+.about-hand figure{margin:0;height:clamp(260px,26vw,380px);background:#fff;overflow:hidden;box-shadow:0 1px 0 #12375c14}
+.about-hand img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.about-hand figure:hover img{transform:scale(1.03)}
+.about-hand-cap{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-top:4px}
+.about-hand-cap a{color:var(--blue);font-weight:500;font-size:14px}
+
+/* ---------- 밤하늘: 세 화면 넘던 빈 구간을 한 화면으로 ---------- */
+#nightfall{height:100vh!important;height:100svh!important}
+#contact{min-height:auto!important}
+#contact .contact-inner{padding-top:clamp(56px,6vw,90px)!important}
+#contact .contact-copy{margin-top:clamp(32px,4vw,60px)!important}
+
+@media(max-width:900px){
+  #about .about-inner{grid-template-columns:1fr!important}
+  #about .about-inner>*{grid-column:1!important;grid-row:auto!important}
+  .about-hand{margin-top:28px}.about-hand figure{height:46vw}
+}
+#about .about-inner .process li{display:flex!important;flex-direction:column!important;gap:4px;padding:0!important;margin:0!important;border:0!important;width:auto!important;min-width:0}
+#about .about-inner .process li::before,#about .about-inner .process li::after{display:none!important}
+#contact .section-label{color:#dfe6f3!important}
+#nightfall{height:70vh!important;height:70svh!important}

@@ -1,0 +1,27 @@
+/* v40 — 아트북: 마우스를 올리면 반측면에서 정면으로. 아트북 위에서 휠을 굴리면 페이지는 그대로 두고 책만 넘어감. */
+.ab{margin-top:clamp(10px,1.6vh,22px)!important}
+.ab-stage{height:clamp(440px,70vh,780px)!important;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}
+
+/* 책: 평소엔 반측면, 마우스를 올리면 정면으로 천천히 돌아섬 (모양은 그대로) */
+.ab-book{transform:rotateY(26deg) rotateX(2deg) translateX(-3%);transition:transform .9s cubic-bezier(.2,.8,.2,1)!important}
+.ab-book:hover,.ab-book:focus-visible{transform:rotateY(0deg) rotateX(0deg) translateX(0) translateY(-8px)}
+.ab-book::after{transition:box-shadow .9s}
+.ab-book:hover::after{box-shadow:0 46px 60px -30px #12233d66}
+.ab-floor{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
+.ab-stage:has(.ab-book:hover) .ab-floor{transform:scaleX(.82);opacity:.75}
+.ab-front{transform:translateZ(var(--t))}
+.ab-book:focus-visible{outline:none}
+
+/* 진행 표시: 스크롤하는 만큼 막대가 차오름 */
+.ab-nav{position:absolute;left:0;right:0;bottom:4px;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+.ab-dots{display:flex;gap:8px}
+.ab-dots i{width:22px;height:2px;background:#12375c2e;transition:width .5s cubic-bezier(.2,.8,.2,1),background .4s}
+.ab-dots i.on{width:46px;background:var(--ink)}
+.ab-hint{font-size:12px;color:var(--muted);letter-spacing:.06em;transition:opacity .6s}
+.ab-stage.used .ab-hint{opacity:0}
+.ab-arrows button:disabled{opacity:.3;cursor:default}
+.ab-list li.on .c{box-shadow:0 14px 22px -12px #12375c88}
+@media(prefers-reduced-motion:reduce){.ab-book{transition:none!important}}
+/* v41 — 책이 나타날 때 순간 얇아지던 문제: 투명도·이동은 바깥 틀(.ab-move)에만 줘서 책의 입체(책등·두께)가 납작해지지 않게 */
+.ab-move{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:1800px;pointer-events:none}
+.ab-move .ab-book{pointer-events:auto}

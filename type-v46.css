@@ -1,0 +1,12 @@
+/* v46 — 큰 글씨를 줄여 그림이 먼저 보이도록
+   (아트북 표지 안의 글씨는 책 디자인이라 그대로 둠) */
+#about #about-heading{font-size:clamp(17px,1.4vw,21px)!important;line-height:1.5!important;letter-spacing:-.01em!important;font-weight:600!important}
+#works .fs-title{font-size:clamp(17px,1.4vw,21px)!important;line-height:1.4!important;letter-spacing:-.01em!important}
+#artbooks .ab-title{font-size:clamp(18px,1.6vw,24px)!important;line-height:1.35!important;letter-spacing:-.01em!important}
+#artbooks h3:not(.ab-title){font-size:15px!important;letter-spacing:0!important}
+#contact #contact-title{font-size:15px!important;letter-spacing:.02em!important;font-weight:600!important}
+
+/* 마지막 장면의 문구: 작게, 넓은 자간으로 */
+.asc-cap{font-size:clamp(14px,1.05vw,16px)!important;font-weight:500!important;letter-spacing:.22em!important;line-height:1.8!important;text-shadow:0 1px 16px rgba(6,10,30,.5)!important}
+.asc-cap small{margin-top:10px!important;font-size:11px!important;letter-spacing:.3em!important;opacity:.6!important}
+.asc-cap.c3{top:40%!important}

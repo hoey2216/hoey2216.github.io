@@ -1,0 +1,15 @@
+/* v55 연락처: 왼쪽 한 줄로 정돈 — 구간 이름 → 한 문장 → 이메일, 맨 아래 줄은 밝게 */
+#contact{min-height:100vh!important;min-height:100svh!important}
+#contact .contact-inner{display:flex!important;flex-direction:column;min-height:100vh;min-height:100svh;padding-top:calc(var(--header) + 25vh)!important;padding-bottom:26px!important}
+#contact #contact-title{display:none}
+#contact .contact-copy{margin:clamp(22px,2.4vw,34px) 0 0!important;max-width:620px;text-shadow:0 1px 18px rgba(4,8,24,.6)}
+#contact .contact-copy p{font-size:clamp(15px,1.15vw,18px)!important;line-height:1.7;color:#c9d4e8!important;letter-spacing:-.005em}
+#contact .contact-lines{margin-top:clamp(12px,1.2vw,18px)!important;font-size:clamp(24px,2.3vw,36px)!important;font-weight:500!important;letter-spacing:-.015em;color:#fff!important}
+#contact .contact-lines a{transition:color .3s ease}
+#contact .contact-lines a:hover{color:#bfe3ff!important}
+#contact .copy-mail{color:#e6eefb!important;border-color:rgba(255,255,255,.3)!important}
+#contact footer{margin-top:auto!important;padding-top:18px!important;font-size:12px!important;letter-spacing:.06em}
+#contact footer,#contact footer a,#contact footer span{color:#c3cee2!important;text-shadow:0 1px 10px rgba(4,8,24,.6)}
+#contact footer .rule-asset{opacity:.35!important}
+#contact footer .rule-asset img{filter:brightness(2)}
+@media(max-width:900px){#contact .contact-inner{padding-top:calc(var(--header) + 16vh)!important}}

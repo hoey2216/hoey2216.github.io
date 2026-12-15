@@ -1,0 +1,14 @@
+/* v37 — 스크롤이 하루의 흐름: 맑은 낮 → 한낮 → 오후 햇살 → 노을 → 땅거미 → 밤 */
+html{background:linear-gradient(180deg,var(--sky-top,#9fbfe3),var(--sky-bot,#eef4f9)) fixed!important}
+.flow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.flow .p{position:absolute;will-change:transform,opacity}
+.flow .p img{width:100%;display:block}
+html:not(.is-night) body:not(.ha-top) .site-header{background:color-mix(in srgb,var(--sky-top) 62%,transparent)!important;box-shadow:none!important;backdrop-filter:blur(14px) saturate(1.1)!important}
+html:not(.is-night) body:not(.ha-top) .site-header::after{background:#ffffff!important;opacity:.35!important}
+/* 글자가 하늘 위에서도 또렷하게 */
+#about .about-copy h3,#about .process,#works .fs-side,#artbooks .ab-side,.about-hand-cap{text-shadow:0 0 18px color-mix(in srgb,var(--sky) 70%,transparent)}
+/* 메인 하늘의 아랫부분이 다음 구간의 하늘로 스며들게 */
+.ha{-webkit-mask:linear-gradient(180deg,#000 84%,transparent 100%);mask:linear-gradient(180deg,#000 84%,transparent 100%)}
+#index.hero{background:transparent!important}
+#nightfall .nf-stage{height:70vh!important;height:70svh!important}
+#contact .section-label{color:#dfe6f3!important}

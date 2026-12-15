@@ -1,0 +1,109 @@
+/* v33 — 대표 작업과 아트북을 같은 틀(큰 무대 + 옆 목록)로 */
+
+/* 작가 소개: '그래도 나는 그립니다.' 빼고, 소개 문장이 제목 */
+#about #about-title{display:none!important}
+#about .about-copy{grid-row:2!important;padding-top:0!important}
+#about .about-copy h3{font-size:clamp(30px,3vw,46px)!important;line-height:1.3!important;font-weight:600!important;color:var(--ink)!important;letter-spacing:-.03em!important;word-break:keep-all}
+#about .about-copy .practice{margin-top:16px!important}
+#about .about-inner .process{grid-row:3!important}
+
+/* ---------- 대표 작업 ---------- */
+#works .works-inner{padding-top:clamp(48px,5vw,80px)!important;padding-bottom:clamp(48px,5vw,80px)!important}
+.fs{display:grid;grid-template-columns:minmax(0,8.2fr) minmax(0,3.8fr);gap:clamp(24px,3vw,52px);margin-top:clamp(22px,2.2vw,34px);align-items:stretch}
+.fs-stage{position:relative;height:clamp(420px,68vh,760px);overflow:hidden;background:#dfe6ee}
+.fs-bg{position:absolute;inset:-60px;background:center/cover no-repeat;filter:blur(38px) saturate(.9);opacity:.75;transform:scale(1.1);transition:background-image .6s}
+.fs-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffffff10,#0000000d);pointer-events:none}
+.fs-img{position:absolute;inset:clamp(18px,2.4vw,36px);display:block;cursor:zoom-in}
+.fs-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 40px #12233d40)}
+.fs-img img.in{animation:fs-in .8s cubic-bezier(.2,.8,.2,1) both}
+.fs-img img.out{animation:fs-out .6s ease both}
+@keyframes fs-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes fs-out{to{opacity:0}}
+.fs-side{display:flex;flex-direction:column;min-width:0}
+.fs-count{font-size:13px;color:var(--muted);letter-spacing:.12em}.fs-count b{color:var(--ink);font-weight:600}
+.fs-title{font-size:clamp(26px,2.4vw,38px);font-weight:600;letter-spacing:-.025em;line-height:1.25;margin-top:14px;word-break:keep-all}
+.fs-book{font-size:13.5px;color:var(--muted);margin-top:10px}
+.fs-open{align-self:flex-start;margin-top:22px;color:var(--blue);font-size:15px;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:4px}
+.fs-list{list-style:none;margin:auto 0 0;padding:0;border-top:1px solid #12375c26}
+.fs-list li{border-bottom:1px solid #12375c1a;position:relative;padding:0}
+.fs-list li::before{display:none}
+.fs-list button{display:grid;grid-template-columns:54px 26px 1fr;align-items:center;gap:12px;width:100%;padding:10px 0;text-align:left;opacity:.55;transition:opacity .3s}
+.fs-list li.on button,.fs-list button:hover{opacity:1}
+.fs-list .t{width:54px;height:40px;overflow:hidden;background:#e3e9ef}.fs-list .t img{width:100%;height:100%;object-fit:cover}
+.fs-list .n{font-size:11.5px;color:var(--muted)}
+.fs-list .l{font-size:14px;font-weight:500;color:var(--ink);display:flex;flex-direction:column}.fs-list .l i{font-style:normal;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:2px}
+.fs-list .bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--ink)}
+.fs-list li.on .bar{width:100%;transform-origin:left;transform:scaleX(0)}
+.fs-list.run li.on .bar{animation:fs-bar 7s linear forwards}
+.fs-list.paused li.on .bar{animation-play-state:paused}
+@keyframes fs-bar{to{transform:scaleX(1)}}
+
+/* ---------- 아트북 ---------- */
+#artbooks{padding-top:clamp(48px,5vw,80px)!important;padding-bottom:clamp(40px,4vw,60px)}
+#artbooks .bookshelf,#artbooks .collection-toolbar{position:absolute!important;left:-9999px!important;width:10px!important;height:10px!important;overflow:hidden!important}
+.ab{display:grid;grid-template-columns:minmax(0,3.8fr) minmax(0,8.2fr);gap:clamp(24px,3vw,52px);margin-top:clamp(22px,2.2vw,34px);align-items:stretch}
+.ab-side{display:flex;flex-direction:column;min-width:0;padding-bottom:6px}
+.ab-count{font-size:13px;color:var(--muted);letter-spacing:.12em}.ab-count b{color:var(--ink);font-weight:600}
+.ab-title{font-size:clamp(34px,3.4vw,54px);font-weight:600;letter-spacing:-.035em;line-height:1.15;margin-top:14px}
+.ab-sub{font-size:15px;color:var(--ink);margin-top:14px;line-height:1.6;word-break:keep-all;opacity:.85}
+.ab-info{font-size:13px;color:var(--muted);margin-top:6px}
+.ab-open{align-self:flex-start;margin-top:26px;font-size:16px;font-weight:600;color:#fff;background:var(--ink);padding:14px 22px;border-radius:999px;transition:transform .3s,background .3s}
+.ab-open:hover{transform:translateY(-2px);background:var(--blue)}
+.ab-list{list-style:none;margin:auto 0 0;padding:0;display:flex;gap:14px;align-items:flex-end}
+.ab-list li{padding:0}.ab-list li::before{display:none}
+.ab-list button{display:flex;flex-direction:column;gap:8px;opacity:.5;transition:opacity .3s,transform .3s}
+.ab-list li.on button{opacity:1}.ab-list button:hover{opacity:1;transform:translateY(-3px)}
+.ab-list .c{height:84px;display:block;box-shadow:0 10px 18px -12px #12375c66}.ab-list .c img{width:100%;height:100%;object-fit:cover}
+.ab-list .l{font-size:12.5px;font-weight:500;color:var(--ink);text-align:left}.ab-list .l i{font-style:normal;color:var(--muted);margin-right:6px;font-size:11px}
+.ab-list li.on .l{border-bottom:2px solid var(--ink);padding-bottom:3px}
+.ab-next{font-size:12px;color:var(--muted);margin-top:14px}
+.ab-stage{position:relative;height:clamp(460px,72vh,800px);display:flex;align-items:center;justify-content:center;perspective:1800px}
+.ab-floor{position:absolute;left:14%;right:14%;bottom:7%;height:40px;background:radial-gradient(closest-side,#12233d40,transparent);filter:blur(6px)}
+.ab-book{--t:30px;position:relative;height:min(78%,620px);aspect-ratio:var(--r,3/4);transform-style:preserve-3d;transform:rotateY(24deg) rotateX(3deg) translateX(-4%);transition:transform .9s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.ab-book.wide{height:auto;width:min(86%,780px)}
+.ab-book:hover{transform:rotateY(12deg) rotateX(2deg) translateX(-2%) translateY(-6px)}
+.ab-book.swap{animation:ab-swap .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes ab-swap{from{opacity:0;translate:calc(var(--dir,1)*80px) 0;rotate:y calc(var(--dir,1)*14deg)}to{opacity:1;translate:0 0}}
+.ab-front{position:absolute;inset:0;background:var(--img) center/cover no-repeat;transform:translateZ(var(--t));box-shadow:inset 6px 0 10px -6px #00000040}
+.ab-front::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#ffffff38,transparent 30%,transparent 70%,#00000014)}
+.ab-spine{position:absolute;left:0;top:0;width:var(--t);height:100%;transform-origin:left center;transform:rotateY(-90deg);background:var(--img) left center/auto 100% no-repeat;filter:brightness(.62) saturate(.9)}
+.ab-pages{position:absolute;left:4px;right:0;top:0;height:var(--t);transform-origin:top center;transform:rotateX(90deg) translateZ(0);background:repeating-linear-gradient(90deg,#f4f1ea 0 2px,#e6e1d6 2px 3px)}
+.ab-book::after{content:"";position:absolute;inset:0;transform:translateZ(0);box-shadow:30px 40px 60px -20px #12233d55}
+.ab-arrows{position:absolute;right:0;bottom:0;display:flex;gap:10px}
+.ab-arrows button{width:46px;height:46px;border-radius:50%;border:1px solid #12375c40;color:var(--ink);font-size:16px;transition:background .3s}
+.ab-arrows button:hover{background:#ffffff80}
+
+@media(max-width:900px){
+  .fs,.ab{grid-template-columns:1fr}
+  .fs-stage{height:62vw}.fs-list{margin-top:24px}
+  .ab-stage{height:96vw;order:-1}.ab-book{height:78%}
+}
+.ab-front{overflow:hidden}
+.ab-front .cover-preview{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;box-shadow:none!important;transform:none!important}
+#about .about-copy h3{font-size:clamp(28px,2.7vw,42px)!important;max-width:10.8em}
+#about .about-copy h3{white-space:pre-line;max-width:none}
+/* v34 — 무대 위 책이 펼쳐지고, 돌아올 때 접히며 제자리로 */
+.ab-flight{position:fixed;z-index:60;pointer-events:none;transform-origin:center;will-change:transform;box-shadow:0 30px 60px -24px #12233d66}
+.ab-flight .cover-preview{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;transform:none!important}
+.ab-book.is-return-target{visibility:hidden}
+.ab-book.landing{transform:none!important;transition:none!important;animation:none!important}
+/* v35 — 책장 넘김 다듬기: 넘기는 장을 살짝 띄워 겹침 깜빡임 제거, 접히는 쪽 그늘, 아래 장에 드리우는 그림자, 가운데 접힘 */
+.spread{transform:translateZ(0)}
+.turning-sheet{transform:translateZ(2px)}
+.turn-face{box-shadow:none!important}
+.turn-face .page{box-shadow:none}
+.turn-shade{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:3}
+.turning-sheet.forward .turn-face.front .turn-shade{background:linear-gradient(90deg,#0d1b2fcc 0%,#0d1b2f40 22%,transparent 70%)}
+.turning-sheet.forward .turn-face.back .turn-shade{background:linear-gradient(270deg,#0d1b2fcc 0%,#0d1b2f40 22%,transparent 70%)}
+.turning-sheet.backward .turn-face.front .turn-shade{background:linear-gradient(270deg,#0d1b2fcc 0%,#0d1b2f40 22%,transparent 70%)}
+.turning-sheet.backward .turn-face.back .turn-shade{background:linear-gradient(90deg,#0d1b2fcc 0%,#0d1b2f40 22%,transparent 70%)}
+.turn-face::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;box-shadow:inset 0 0 0 1px #12375c10}
+.turn-cast{position:absolute;top:0;width:50%;height:100%;pointer-events:none;z-index:4;opacity:0}
+.turn-cast.forward{left:50%;background:linear-gradient(90deg,#0d1b2f38,#0d1b2f12 40%,transparent 80%)}
+.turn-cast.backward{left:0;background:linear-gradient(270deg,#0d1b2f38,#0d1b2f12 40%,transparent 80%)}
+.book-stage.opened .spread::after{inset:0 auto 0 calc(50% - 30px);width:60px;background:linear-gradient(90deg,transparent,#12233d0d 30%,#12233d26 49%,#ffffff40 50.5%,#12233d14 60%,transparent)}
+/* v36 — 표지 열기·닫기를 한 번의 움직임으로 */
+.book-space{perspective:4200px!important}
+.book-stage.js-anim,.book-stage.js-anim .cover-sheet{transition:none!important}
+.spread{transition:box-shadow .5s ease}
+.ab-flight{box-shadow:4px 10px 30px -18px #12375c66,0 30px 60px -30px #12233d55}

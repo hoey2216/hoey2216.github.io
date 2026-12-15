@@ -1,0 +1,94 @@
+/* v52 — 아트북 구간과 아트북 보기 화면을 지금 사이트(하늘 · 구름 · 우주)의 분위기에 맞춤 */
+
+/* ---------- 「하늘 너머」 표지: SKY 그림만, 글자 없이 ---------- */
+.cover-design.beyond::before{display:none}
+.cover-design.beyond .volume,.cover-design.beyond .cover-title,.cover-design.beyond .cover-subtitle,.cover-design.beyond .cover-author{display:none}
+.page.blank{background:#fff}
+
+/* ---------- 아트북 구간 ---------- */
+.ab-stage{touch-action:pan-y;cursor:grab}
+.ab-stage.dragging{cursor:grabbing}
+.ab-stage.dragging .ab-book{transition:none}
+.ab-count{font-size:12px!important;letter-spacing:.2em!important}
+.ab-sub{font-size:14px!important;opacity:.8!important}
+.ab-open{background:rgba(255,255,255,.22)!important;color:var(--ink)!important;border:1px solid rgba(19,42,66,.28);padding:12px 22px!important;font-size:14px!important;font-weight:600!important;letter-spacing:.02em;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .35s ease,color .35s ease,border-color .35s ease,transform .35s ease!important}
+.ab-open:hover{background:var(--ink)!important;color:#fff!important;border-color:var(--ink);transform:translateY(-2px)}
+.ab-list{gap:12px!important}
+.ab-list button{opacity:.55!important}
+.ab-list li.on button,.ab-list button:hover{opacity:1!important}
+.ab-list .c{height:72px!important;border-radius:2px;overflow:hidden;box-shadow:0 10px 22px -14px rgba(18,35,61,.55)!important}
+.ab-list .l{font-size:12px!important}
+.ab-list li.on .l{border-bottom:1px solid var(--ink)!important}
+.ab-next{font-size:11.5px!important;letter-spacing:.04em;opacity:.75}
+.ab-floor{background:radial-gradient(closest-side,rgba(18,35,61,.22),transparent)!important;filter:blur(10px)!important}
+.ab-dots i{width:18px!important;height:1px!important;background:rgba(19,42,66,.25)!important}
+.ab-dots i.on{width:40px!important;background:var(--ink)!important}
+.ab-hint{font-size:11.5px!important;letter-spacing:.12em!important}
+.ab-arrows{gap:8px!important}
+.ab-arrows button{width:44px!important;height:44px!important;border:1px solid rgba(19,42,66,.28)!important;background:rgba(255,255,255,.22)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:15px!important;color:var(--ink)!important;transition:background .3s,color .3s,border-color .3s!important}
+.ab-arrows button:hover:not(:disabled){background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+
+/* ---------- 아트북 보기 화면(v56): 펼치기 직전의 아트북 구간 하늘색을 그대로 이어받음 ---------- */
+.reader{background:linear-gradient(180deg,var(--rd-top,#9692c4),var(--rd-bot,#eec4b4))!important;color:var(--ink)}
+.reader .quiet-link,.reader .reading-title,.reader .cover-instruction,.reader .reader-progress,.reader .line-button{color:var(--ink)!important}
+.reader .quiet-link{font-size:13.5px!important;letter-spacing:.04em;opacity:.85}
+.reader .quiet-link:hover{opacity:1}
+.reading-title{font-size:12.5px!important;letter-spacing:.14em;opacity:.75}
+.cover-instruction{font-size:12.5px!important;letter-spacing:.1em;opacity:.7}
+.reader .line-button{font-size:13.5px!important;width:auto!important;padding:10px 18px!important;border:1px solid rgba(19,42,66,.28);border-radius:999px;background:rgba(255,255,255,.22)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .3s,color .3s!important}
+.reader .line-button::after{display:none!important}
+.reader .line-button:hover:not(:disabled){background:var(--ink)!important;color:#fff!important}
+.reader .line-button:disabled{opacity:.35}
+.reader-progress{letter-spacing:.14em!important;font-size:11.5px!important}
+.reader .progress-track{background:rgba(19,42,66,.18)!important}
+.reader .progress-track>span{background:var(--ink)!important}
+/* 그림자는 펼쳐져 있을 때만 — 접힌 책 옆에 반투명한 빈 면이 남던 문제 해결 */
+.book-stage.opened .spread{box-shadow:0 40px 70px -34px rgba(18,35,61,.45)}
+.book-stage:not(.opened) .spread,.book-return-flight .spread{box-shadow:none!important}
+.cover-front{box-shadow:0 30px 56px -30px rgba(18,35,61,.5)!important}
+.reader :focus-visible{outline-color:var(--ink)}
+
+/* 작품 상세 · 전체 페이지 */
+.artwork-detail{background:linear-gradient(180deg,var(--rd-top,#eef3fa),var(--rd-bot,#dde8f5))!important}
+.detail-copy .eyebrow{color:#3f6bbd!important;letter-spacing:.14em;font-size:12px!important}
+.detail-copy h2{font-size:clamp(22px,2vw,30px)!important}
+.page-index{border:0!important;border-radius:14px;background:#f4f7fc!important;box-shadow:0 30px 80px -30px rgba(10,24,64,.5)!important}
+.page-index::backdrop{background:rgba(25,45,100,.35)!important}
+
+/* 책 보기 화면이 열려 있을 때 위 메뉴도 하늘 위에 투명하게 */
+body:has(#reader:not([hidden])) .site-header{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body:has(#reader:not([hidden])) .site-header::after{background:var(--ink)!important;opacity:.18!important}
+body:has(#reader:not([hidden])) .site-header .brand,body:has(#reader:not([hidden])) .site-header nav a{color:var(--ink)!important}
+body:has(#reader:not([hidden])) .site-header .brand-note{color:var(--muted)!important}
+body:has(#reader:not([hidden])) .nav-indicator{background:var(--ink)!important}
+.ab-list .l{white-space:nowrap}
+.reader{inset:0!important;padding-top:var(--header)}
+
+/* 끌어 넘기는 동안 책이 살짝 기울어 따라옴 */
+.ab-move{will-change:transform,opacity}
+
+/* v57 가로 펼침: 한 그림이 두 쪽에 걸쳐 이어짐 */
+.page.wide-half .art-slot{top:7%!important;height:79%!important;padding:0;background:transparent;overflow:hidden}
+.page.left.wide-half .art-slot{left:6%!important;width:94%!important}
+.page.right.wide-half .art-slot{left:0!important;width:94%!important}
+.page.wide-half .art-slot img{position:absolute;top:0;height:100%;width:200%!important;max-width:none;object-fit:contain}
+.page.left.wide-half .art-slot img{left:0}
+.page.right.wide-half .art-slot img{left:-100%}
+.mini-spread img.wide{width:100%!important}
+.art-slot{cursor:zoom-in}
+/* 확대 보기: 사이트 분위기에 맞춰 */
+.media-view{background:#0d1426!important}
+.media-view::backdrop{background:#0d1426!important}
+.media-close,.media-zoom{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.artwork-detail .quiet-link{color:var(--ink)!important}
+.artwork-detail .detail-copy .eyebrow{color:var(--muted)!important}
+/* v59: 가로 펼침 그림은 가운데 접힘 선 없이 */
+.spread:has(.page.left.wide-half):has(.page.right.wide-half)::after{display:none!important}
+.page.wide-half::before,.page.wide-half::after{display:none!important}
+.page.left.wide-half .art-slot{width:calc(94% + 1px)!important}
+.page.left.wide-half,.page.right.wide-half{box-shadow:none!important}
+/* v59: 확대 화면 다운로드 */
+.media-dl{left:auto!important;right:88px;text-decoration:none;display:inline-flex;align-items:center}
+.media-dl:hover,.media-zoom:hover{background:#ffffff2e}
+@media(max-width:600px){.media-dl{top:auto!important;bottom:20px;right:20px}}
